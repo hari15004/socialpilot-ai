@@ -122,7 +122,6 @@ async function processComment(
       reply_text: answer,
       reply_sent_at: new Date().toISOString(),
       error_code: null,
-      payload: { reply_id: replyId },
     });
     return "replied";
   } catch (error) {
