@@ -11,6 +11,18 @@ A post-aware social inbox and automation dashboard.
 ## Current status
 This repository starts with the Next.js dashboard foundation. Platform integrations, database persistence, post knowledge management, and AI reply generation are not connected yet.
 
+## Meta webhook (connectivity stage)
+
+The callback URL is https://YOUR-VERCEL-DOMAIN/api/webhooks/meta.
+
+Set these Vercel environment variables before configuring the Meta webhook:
+- META_APP_SECRET: the Meta app secret (keep private).
+- META_WEBHOOK_VERIFY_TOKEN: a long random string you create; use the exact same value in Meta's webhook verification form.
+
+The GET endpoint handles Meta's webhook challenge. The POST endpoint validates X-Hub-Signature-256 using the app secret and acknowledges valid events. This is only the secure connectivity foundation: events are not yet saved or replied to. Do not enable live automation until durable storage, event processing, and human-safe reply rules are implemented.
+
+After adding/changing environment variables, redeploy the Vercel project.
+
 ## Local development
 ```bash
 npm install
